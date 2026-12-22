@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ピニャータパーティー盤面ガイド</title>
+<meta name="description" content="スマホのパズルイベントの盤面を、スタートから先まで1枚の縦長の図にまとめた攻略ページの試作。ゲームで包みに隠れているマスも含め、すべてのマスの中身とその段階を表示し、隠れているマスは紫の点線枠で示す。パステル調のピンクと紫の画面で、段番号つき。アイテムの進化の段階表もある。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fff0f6,#24182e);--ink:light-dark(#3b2448,#f6e9ff);--sub:light-dark(#7a5c88,#c8b2d6);
+--board:light-dark(#fffaf2,#33243f);--rim:light-dark(#c9b6f2,#6f58a0);--cell:light-dark(#fbdde8,#46304f);
+--hide:light-dark(#8b62e0,#c4a6ff);--acc:light-dark(#e2457f,#ff86b0);--card:light-dark(#ffffff,#2d2038)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "M PLUS Rounded 1c","Hiragino Maru Gothic ProN",system-ui,sans-serif;overflow-x:clip}
+header{background:linear-gradient(180deg,light-dark(#bfe9ff,#2a2350),var(--bg));padding:28px 16px 8px;text-align:center}
+h1{font-size:clamp(26px,6vw,40px);line-height:1.15;margin:0 0 6px;font-weight:800}
+header p{margin:0 auto;max-width:36em;color:var(--sub)}
+main{max-width:1100px;margin:0 auto;padding:12px 16px 40px}
+.stages{max-width:480px;margin:0 auto}
+.wrap{background:var(--board);border:5px solid var(--rim);border-radius:22px;padding:8px 8px 8px 4px;display:grid;grid-template-columns:22px repeat(6,minmax(0,1fr));gap:5px}
+.rn{align-self:center;text-align:center;font-size:12px;font-weight:700;color:var(--sub)}
+.end{text-align:center;margin:6px 0;font-weight:700;color:var(--acc)}
+.c{aspect-ratio:1;background:var(--cell);border-radius:10px;display:flex;align-items:center;justify-content:center;position:relative;border:2px solid transparent}
+.c svg{width:74%;height:74%}
+.c.h{border:2.5px dashed var(--hide);background:light-dark(#efe6ff,#3d2f5c)}
+.c.h::after{content:"隠";position:absolute;top:-5px;right:-5px;background:var(--hide);color:#fff;font-size:10px;line-height:1;padding:3px;border-radius:6px;font-weight:700}
+.c.e{background:light-dark(#fde9f0,#3a2a44)}
+.lv{position:absolute;left:2px;bottom:1px;font-size:11px;font-weight:800;line-height:1;color:var(--ink);background:light-dark(#fffc,#2d2038cc);border-radius:6px;padding:2px 3px}
+.c .q{font-size:13px;font-weight:800;color:var(--hide);text-align:center;line-height:1.1}
+.c .q b{display:block;font-size:clamp(16px,4vw,22px)}
+.tally{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;justify-content:center}
+.tally span{background:var(--card);border-radius:999px;padding:2px 10px 2px 4px;font-size:13px;display:flex;align-items:center;gap:4px}
+.tally svg{width:22px;height:22px}
+section.legend{margin-top:32px;background:var(--card);border-radius:20px;padding:16px 18px}
+section.legend h2{margin:0 0 4px;font-size:20px}
+section.legend>p{margin:0 0 12px;color:var(--sub);font-size:14px}
+.chain{margin:0 0 14px}
+.chain h3{font-size:16px;margin:0 0 6px}
+.steps{display:flex;flex-wrap:wrap;gap:6px}
+.step{width:64px;text-align:center;font-size:11px;line-height:1.25}
+.step .ic{aspect-ratio:1;background:var(--cell);border-radius:10px;display:flex;align-items:center;justify-content:center;position:relative;margin-bottom:3px}
+.step .ic svg{width:76%;height:76%}
+.step .ic b{font-size:22px;color:var(--hide)}
+.step.top .ic{outline:2px solid #e8b820}
+.mark{display:flex;flex-wrap:wrap;gap:16px;margin-top:6px;font-size:14px;color:var(--sub)}
+.mark i{display:inline-block;width:22px;height:22px;border-radius:6px;vertical-align:-6px;margin-right:6px}
+.mark .mh{border:2.5px dashed var(--hide);background:light-dark(#efe6ff,#3d2f5c)}
+.mark .mu{background:var(--cell);text-align:center;font-style:normal;font-weight:800;color:var(--hide);line-height:22px}
+footer{max-width:1100px;margin:0 auto;padding:0 16px 32px;font-size:13px;color:var(--sub)}
+</style>
+</head>
+<body>
+<header>
+<h1>ピニャータパーティー<br>盤面ガイド</h1>
+<p>スタートから先まで、盤面を1枚の通しで並べました。下から上へ進みます。紫の点線枠がゲームで包みに隠れているマス、左下の数字がアイテムの段階です。</p>
+</header>
+<main>
+<div class="stages" id="stages"></div>
+<section class="legend">
+<h2>アイテムの段階</h2>
+<p>同じアイテムを合わせると次の段階になります。金色の枠は完成形（王冠つき）です。</p>
+<div id="legend"></div>
+<div class="mark"><span><i class="mh"></i>ゲームでは包みに隠れているマス</span><span><i class="mu">?</i>まだ中身が見えないマス、未発見の段階</span></div>
+</section>
+</main>
+<footer>試作版です。中身はプレイ中のスクショから読み取ったもので、各マスは最初に見えた中身を載せています。アイコンはゲームの絵を使わずに描き直しています。</footer>
+
+<script>
+{
+// 段階表：各列の左から順に1段階目、2段階目…。名前が null の段階は未発見
+const CHAINS=[
+  {id:'S',name:'スイートデザート',steps:['市松クッキー','クッキー','クグロフ','パウンドケーキ','タルト','ロールケーキ','アップルパイ','ブルーベリーケーキ',null,null,null,null]},
+  {id:'K',name:'クッキーデザート',steps:['ビスケット','リングクッキー','うずまきクッキー','ハートクッキー',null,null,null,null]},
+  {id:'G',name:'金メダル',steps:['1枚','2枚','3枚','山','バッグ']},
+  {id:'P',name:'紫メダル',steps:['1枚','2枚','3枚','バッグ','箱']},
+  {id:'E',name:'雷',steps:['雷1つ','雷2つ'],more:true},
+  {id:'J',name:'宝石',steps:['赤い宝石1つ','赤い宝石2つ','赤い宝石の山'],more:true}
+];
+// 盤面：1行=1段、上から順（いちばん下がスタート）。記号は「列の記号+段階」、末尾の * はゲームで包みに隠れているマス、? は不明、. は空き
+const BOARD=[
+  'G5* P4* G4* P4* G4* J3*',
+  'E2* E2* E2* J2* J2* E2*',
+  'E2* E2* E2* E2* J2* J2*',
+  'P4* P4* G4* G4* G4* G4*',
+  'P3* P3* G3* G3* G3* G3*',
+  'E2* E2* E2* E2* J2* J2*',
+  'S8* P2* J2* S8* G2* K3*',
+  'S5* S5* S4* S4* S5* S5*',
+  'K2* S6* S4* S4* S4* S4*',
+  'S5* S4* S6* S4* S4* K1*',
+  'S6* S4* S4* S4* S4* S7*',
+  'S4* K1* S4* S4* S4* S4*',
+  'J3* J3* P3* P3* G3* G3*',
+  'J2* J2* P2* P2* G2* G2*',
+  'S4* S4* S4* S4* S7* K3*',
+  'K1* S6* S4* S4* S4* S4*',
+  'S2* S2* S2* S4* S4* K1*',
+  'S2* S2* S2* S2* S4* S4*',
+  'S2* S4* S2* S6* S2* K1*',
+  'S2* S2* S2* S2* S2* S3*',
+  'S2* S2* S4* S2* S2* S3*',
+  'S1* S1* S1* S1* S1* S1*',
+  'E2* E2* P2* P2* G2* G2*',
+  'E1* E1* P1* P1* G1* G1*',
+  'S3* S2* S2* S3* S2* K3*',
+  'S2* S2* S4* S2* S3* S6*',
+  'S3* S2* S2* S5* S2* K1*',
+  'S3* S4* S2* S2* S2* S6*',
+  'S2* S2* S4* S3* S3* K1*',
+  'S2* S3* S2* S2* S3* S3*',
+  'J2* J2* P2* P2* G2* G2*',
+  'J1* J1* P1* P1* G1* G1*',
+  'S4* S2* S2* S4* S2* K2*',
+  'S2* S2* S3* S1* S2* S3*',
+  'S3* S5* S2* S2* S2* S3*',
+  'S2* S2* S1* S2* S2* S3*',
+  'E2* E2* P2* P2* G2* J2*',
+  'E1* E1* P1* P1* S1* K2*',
+  'S2* S2* S5* S2* S3* S2*',
+  'S2* S1* S3* S1* S3* S2*',
+  'G2* G2* P2* P2* G2* G2*',
+  'G1* G1* P1* P1* G1* G1*',
+  'S1* S2* S1* S2* S1* K1*',
+  'S1* S1* S1* S1* S1* S1*',
+  'G4 P4 S1* S1* P4 G4',
+  '. . S1* S1* . .',
+  '. . S2 S2 . .'
+];
+
+const CH=Object.fromEntries(CHAINS.map(c=>[c.id,c]));
+const info=code=>{const c=CH[code[0]],lv=+code.slice(1);const s=c&&c.steps[lv-1];
+  return {lv,full:c?(c.id==='G'||c.id==='P'?c.name+(/^\d/.test(s)?'':'の')+s:s):'',chain:c};};
+const coin=(x,y,f,e)=>`<ellipse cx="${x}" cy="${y+3}" rx="12" ry="5" fill="${e}"/><ellipse cx="${x}" cy="${y}" rx="12" ry="5" fill="${f}" stroke="${e}" stroke-width="1.5"/>`;
+const COL={G:['#ffd451','#c98a12'],P:['#c9a6f5','#7a4fc4']};
+const stack=(k,n)=>{const [f,e]=COL[k];let s='';for(let i=0;i<n;i++)s+=coin(20+(n===2?i*3:0),30-i*6,f,e);return s;};
+const ART={
+  S1:'<g transform="rotate(-8 20 20)"><rect x="8" y="8" width="24" height="24" rx="5" fill="#f6dca6" stroke="#5a3d6e" stroke-width="2"/><path d="M8 20h12V8h-7a5 5 0 0 0-5 5zM20 20h12v7a5 5 0 0 1-5 5h-7z" fill="#c98b5a"/><rect x="8" y="8" width="24" height="24" rx="5" fill="none" stroke="#5a3d6e" stroke-width="2"/></g>',
+  S2:'<circle cx="20" cy="22" r="13" fill="#fff6e8"/><circle cx="20" cy="19" r="13" fill="#f0b874" stroke="#b9803e" stroke-width="2" stroke-dasharray="4 2"/><g fill="#b9803e"><circle cx="15" cy="15" r="1.4"/><circle cx="24" cy="14" r="1.4"/><circle cx="20" cy="20" r="1.4"/><circle cx="14" cy="23" r="1.4"/><circle cx="26" cy="22" r="1.4"/></g>',
+  S3:'<path d="M8 32q0-22 12-22t12 22z" fill="#7a5244" stroke="#4a2e26" stroke-width="2"/><path d="M14 31q0-16 3-19M20 31V10M26 31q0-16-3-19" stroke="#4a2e26" stroke-width="1.6" fill="none"/><ellipse cx="20" cy="11" rx="3" ry="1.5" fill="#4a2e26"/>',
+  S4:'<path d="M7 26l4-10h20l3 10z" fill="#f3c46e" stroke="#b9803e" stroke-width="2"/><path d="M11 16q9-6 20 0" fill="#fff" stroke="#e6d3c0" stroke-width="2"/>',
+  S5:'<ellipse cx="20" cy="24" rx="14" ry="8" fill="#e8a95c" stroke="#b9803e" stroke-width="2"/><ellipse cx="20" cy="21" rx="11" ry="5" fill="#ffe28a"/><circle cx="17" cy="20" r="1.8" fill="#ff9ab8"/><circle cx="23" cy="21" r="1.8" fill="#9ad0ff"/>',
+  S6:'<circle cx="20" cy="22" r="12" fill="#ff8fa3" stroke="#d65a73" stroke-width="2"/><path d="M20 22a3 3 0 1 1 3 3 6 6 0 1 1-6-6" fill="none" stroke="#fff" stroke-width="2.5"/><circle cx="22" cy="9" r="3" fill="#e2304f"/>',
+  S7:'<path d="M6 28l14-16 14 16z" fill="#f5c86a" stroke="#b9803e" stroke-width="2"/><path d="M12 22h16M15 18h10M10 26h20" stroke="#d9963c" stroke-width="2"/>',
+  K1:'<rect x="8" y="9" width="24" height="22" rx="4" fill="#f2c79a" stroke="#b9803e" stroke-width="2" stroke-dasharray="3 2"/><g fill="#b9803e"><circle cx="14" cy="15" r="1.4"/><circle cx="20" cy="15" r="1.4"/><circle cx="26" cy="15" r="1.4"/><circle cx="14" cy="22" r="1.4"/><circle cx="20" cy="22" r="1.4"/><circle cx="26" cy="22" r="1.4"/></g>',
+  K2:'<circle cx="20" cy="20" r="13" fill="#f2cf9e" stroke="#b9803e" stroke-width="2"/><circle cx="20" cy="20" r="5" fill="var(--cell)" stroke="#b9803e" stroke-width="2"/>',
+  G4:coin(13,30,'#ffd451','#c98a12')+coin(27,29,'#ffd451','#c98a12')+coin(20,22,'#ffd451','#c98a12')+coin(14,16,'#ffd451','#c98a12'),
+  G5:'<ellipse cx="20" cy="12" rx="9" ry="4" fill="#ffd451" stroke="#c98a12"/><path d="M7 18q0-6 13-6t13 6v8q0 7-13 7T7 26z" fill="#fff" stroke="#e86b8a" stroke-width="2"/><path d="M14 22l6 3-6 3zM26 22l-6 3 6 3z" fill="#e2304f"/>',
+  P4:'<circle cx="16" cy="12" r="5" fill="#c9a6f5" stroke="#7a4fc4"/><path d="M7 18q0-6 13-6t13 6v8q0 7-13 7T7 26z" fill="#e7cdfa" stroke="#9b6ad6" stroke-width="2"/><path d="M14 22l6 3-6 3zM26 22l-6 3 6 3z" fill="#e66bc0"/>',
+  E1:'<path d="M23 5L10 22h8l-3 13 15-19h-9z" fill="#ffd94a" stroke="#c98a12" stroke-width="2" stroke-linejoin="round"/>',
+  E2:'<path transform="translate(-4 2) scale(0.8)" d="M23 5L10 22h8l-3 13 15-19h-9z" fill="#ffd94a" stroke="#c98a12" stroke-width="2" stroke-linejoin="round"/><path transform="translate(8 6) scale(0.8)" d="M23 5L10 22h8l-3 13 15-19h-9z" fill="#ffd94a" stroke="#c98a12" stroke-width="2" stroke-linejoin="round"/>',
+  J1:'<path d="M10 18l5-7h10l5 7-10 12z" fill="#ff6b9a" stroke="#b02a5a" stroke-width="2" stroke-linejoin="round"/>',
+  J2:'<path d="M5 18l4-6h10l4 6-9 11z" fill="#ff6b9a" stroke="#b02a5a" stroke-width="2" stroke-linejoin="round"/><path d="M18 24l4-6h10l4 6-9 11z" fill="#e2304f" stroke="#9a1c3c" stroke-width="2" stroke-linejoin="round"/>',
+  P5:'<rect x="6" y="16" width="28" height="16" rx="3" fill="#b98ae8" stroke="#7a4fc4" stroke-width="2"/><path d="M6 16l4-8h20l4 8" fill="#e7d6fb" stroke="#7a4fc4" stroke-width="2"/><ellipse cx="16" cy="20" rx="5" ry="2.5" fill="#c9a6f5" stroke="#7a4fc4"/><ellipse cx="24" cy="21" rx="5" ry="2.5" fill="#c9a6f5" stroke="#7a4fc4"/>',
+  S8:'<path d="M7 31V18l26-6v19z" fill="#bfe3ff" stroke="#5a7fb8" stroke-width="2" stroke-linejoin="round"/><path d="M7 24q6 3 13 0t13 0" fill="none" stroke="#5a7fb8" stroke-width="1.5"/><path d="M7 18q13 2 26-6" fill="#fff" stroke="#c8d8ee" stroke-width="2"/><circle cx="22" cy="11" r="4.5" fill="#4a6fd0" stroke="#2c4a99" stroke-width="1.5"/><path d="M15 10q2-5 6-3" fill="#5fb86a"/>',
+  K3:'<circle cx="20" cy="20" r="13" fill="#9a6a52" stroke="#5e3b2c" stroke-width="2"/><path d="M20 20a2.5 2.5 0 1 1 2.5 2.5 6 6 0 1 1-6-6 9 9 0 1 1 9 9" fill="none" stroke="#fff3e3" stroke-width="2.5" stroke-linecap="round"/>',
+  K4:'<path d="M20 33L7 20a7 7 0 0 1 13-9 7 7 0 0 1 13 9z" fill="#f2c79a" stroke="#b9803e" stroke-width="2" stroke-linejoin="round"/><path d="M20 27l-7-7a3.5 3.5 0 0 1 7-4 3.5 3.5 0 0 1 7 4z" fill="#e2304f"/>',
+  J3:'<path d="M3 26l3-5h8l3 5-7 8z" fill="#ff6b9a" stroke="#b02a5a" stroke-width="2" stroke-linejoin="round"/><path d="M23 26l3-5h8l3 5-7 8z" fill="#ff8fb3" stroke="#b02a5a" stroke-width="2" stroke-linejoin="round"/><path d="M12 17l4-6h9l4 6-8 9z" fill="#e2304f" stroke="#9a1c3c" stroke-width="2" stroke-linejoin="round"/><path d="M13 30l3-5h8l3 5-7 7z" fill="#ff6b9a" stroke="#b02a5a" stroke-width="2" stroke-linejoin="round"/>'
+};
+['G','P'].forEach(k=>{for(let n=1;n<=3;n++)ART[k+n]=stack(k,n);});
+const icon=code=>`<svg viewBox="0 0 40 40" aria-hidden="true">${ART[code]||''}</svg>`;
+const cell=t=>{
+  const h=t.endsWith('*'),k=h?t.slice(0,-1):t;
+  if(k==='.')return '<div class="c e"></div>';
+  if(k==='?')return `<div class="c h" title="隠れ・不明"><span class="q"><b>?</b>不明</span></div>`;
+  const it=info(k),label=(h?'隠れ・':'')+it.full+'（'+it.lv+'段階目）';
+  return `<div class="c${h?' h':''}" title="${label}" aria-label="${label}">${icon(k)}<span class="lv">${it.lv}</span></div>`;
+};
+const n={};BOARD.join(' ').split(/\s+/).forEach(t=>{const k=t.replace('*','');if(k!=='.'&&k!=='?')n[k]=(n[k]||0)+1});
+const N=BOARD.length;
+document.getElementById('stages').innerHTML=
+  `<p class="end">↑ 盤面のいちばん上（47段目）</p>
+   <div class="wrap">${BOARD.map((r,i)=>`<div class="rn">${N-i}</div>`+r.trim().split(/\s+/).map(cell).join('')).join('')}</div>
+   <p class="end">スタート ↓</p>
+   <div class="tally">${Object.keys(n).sort().map(k=>`<span>${icon(k)}${info(k).full} ${n[k]}</span>`).join('')}</div>`;
+document.getElementById('legend').innerHTML=CHAINS.map(c=>`<div class="chain"><h3>${c.name}（${c.more?'段階数は未確認':c.steps.length+'段階'}）</h3><div class="steps">${
+  c.steps.map((s,i)=>`<div class="step${i===c.steps.length-1&&(c.id==='G'||c.id==='P')?' top':''}"><div class="ic">${s?icon(c.id+(i+1)):'<b>?</b>'}</div>${i+1}. ${s||'未発見'}</div>`).join('')}</div></div>`).join('');
+}
+</script>
+</body>
+</html>
